@@ -1,0 +1,15 @@
+// 关掉窗口里最后一个编辑器后，自动关闭这个 VS Code 窗口。
+// 只在“整个窗口只剩 1 个标签”时生效：此时 Ctrl+W / Ctrl+F4 等同于关闭窗口；
+// 有 2 个以上标签或存在分屏时，仍然是默认的“关闭当前编辑器”。
+[
+  {
+    "key": "ctrl+w",
+    "command": "workbench.action.closeWindow",
+    "when": "groupEditorsCount == 1 && !multipleEditorGroups"
+  },
+  {
+    "key": "ctrl+f4",
+    "command": "workbench.action.closeWindow",
+    "when": "groupEditorsCount == 1 && !multipleEditorGroups"
+  }
+]

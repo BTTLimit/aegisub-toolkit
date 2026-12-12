@@ -1,0 +1,65 @@
+﻿Word 大纲快捷键（Alt+→ / Alt+← / Alt+↓）安装包
+=================================================
+
+【做什么】
+往 Word 的全局模板 Normal.dotm 里写三个自定义快捷键：
+
+    Alt+→   降低这一行的大纲级别   （内置命令 OutlineDemote）
+    Alt+←   提升这一行的大纲级别   （内置命令 OutlinePromote）
+    Alt+↓   把当前段落设为「正文」  （默认应用 █正文 样式，可用 -BodyStyle 改）
+
+不需要管理员权限，不安装任何第三方软件，不改内容。
+
+【新机器步骤】
+1. 装好 Word（Microsoft 365 / Office 2016 及以上，32/64 位都行）。
+2. 把整个文件夹拷到新机器任意位置。
+3. 完全退出 Word：任务管理器里确认没有 WINWORD.EXE 进程。
+4. 双击「安装-Word大纲快捷键.bat」，看到末尾「完成。」即可。
+   也可以在 PowerShell 里运行：
+       powershell -ExecutionPolicy Bypass -File .\set-word-outline-shortcuts.ps1
+5. 重新打开 Word，按 Alt+→ / Alt+← / Alt+↓ 测试。
+
+【验证是否写入成功】
+Word → 文件 → 选项 → 自定义功能区 → 键盘快捷方式，
+左下角「保存在」选 Normal.dotm，在“请按新快捷键”里按 Alt+→，
+右侧应显示「当前指定到：OutlineDemote」；Alt+↓ 应显示指定到 █正文。
+
+【注意事项】
+- Alt+← / Alt+→ 原本是 Word 的「后退 / 前进」，会被覆盖。
+- Alt+↓ 绑的是一个样式名，默认 █正文（字幕文档里的样式）。
+  普通文档如果没有这个样式，请改成内置「正文」：
+       ... -BodyStyle 正文            （bat 也可以拖参数：安装-Word大纲快捷键.bat -BodyStyle 正文）
+- 本安装包只写快捷键，不改变文档外观。Word 原生的降级/提升命令本身就是
+  「套用上/下一级标题样式」，所以 Alt+→/← 时外观会跟着变。
+  想让外观不变，需要把文档里的「标题 1~9」样式改成和正文一致，
+  见下面的「可选-文档样式改造」。
+- 卸载（同样要先退出 Word）：
+       powershell -ExecutionPolicy Bypass -File .\set-word-outline-shortcuts.ps1 -Remove
+
+【备份】
+脚本每次运行都会在 Normal.dotm 同目录生成
+    Normal.dotm.bak-年月日-时分秒
+出问题用这个备份覆盖回去即可。原始备份只需保留一份。
+
+【可选-文档样式改造】
+两个 Python 脚本（需要 python-docx、lxml；脚本按样式名匹配，不依赖 styleId）：
+
+    edit_docx.py      把文档里的 heading 1~9（标题 1~9）和「标题 N 字符」
+                      改成继承 █正文，去掉主题字体/大字号，只保留大纲级别
+    set_docx_font.py  把这些样式和 █正文 / █正文 字符 的字体统一改成
+                      “汇文港黑 编辑框”（字体名可在脚本顶部改）
+
+用法：
+    python edit_docx.py    原文档.docx  步骤1.docx
+    python set_docx_font.py 步骤1.docx  步骤2.docx
+
+前提：
+- 目标文档里要有名为「█正文」「█正文 字符」的样式（字幕文档自带）。
+- 字体要在新机器上已安装，否则 Word 会用替代字体显示。
+
+【文件清单】
+    安装-Word大纲快捷键.bat
+    set-word-outline-shortcuts.ps1
+    说明.txt
+    可选-文档样式改造\edit_docx.py
+    可选-文档样式改造\set_docx_font.py
