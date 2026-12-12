@@ -58,6 +58,17 @@ Aegisub\automation\scene_keyframes\
 | `F1` | 重新扫描 `autoload`（加完脚本不用重启） |
 | `F2` | 应用卡拉 OK 模板 |
 
+## 参与程度
+
+| 环节 | 谁做的 |
+| --- | --- |
+| 需求、方向、验收 | 用户 |
+| 代码实现、文档、调试 | AI（DeepSeek Harness 会话） |
+
+文档由 AI 整理；Lua 脚本与关键帧程序由 AI 写。关键帧程序的原版 exe 源码丢了，是用 ILSpy 反编译还原的，逻辑一行没改。
+
+> 仓库的提交作者都是账号本人——AI 没有独立账号，所以参与程度只能这样说明，`git log` 里看不出来。
+
 <details>
 <summary>目录结构</summary>
 
