@@ -1,0 +1,13 @@
+﻿# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 大件不入库
+*.zip
+*.7z
+*.exe
+*.ttf
+*.otf
+*.mp4
+*.mkv
